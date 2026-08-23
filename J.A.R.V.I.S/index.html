@@ -1,0 +1,1411 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>J.A.R.V.I.S.</title>
+
+<style>
+
+/* =====================================================
+   GRUNDLAYOUT
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: #00030a;
+
+    color: #00bfff;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+}
+
+
+/* =====================================================
+   HINTERGRUND
+===================================================== */
+
+body {
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(0, 120, 255, 0.25),
+            rgba(0, 5, 15, 0.98) 70%
+        );
+
+}
+
+
+/* =====================================================
+   KI GEHIRN
+===================================================== */
+
+#brain {
+
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    width: 480px;
+    height: 480px;
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 1;
+
+}
+
+
+/* Hauptkern */
+
+.brainCore {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 250px;
+    height: 250px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius:
+        48%
+        52%
+        45%
+        55%;
+
+    border:
+        3px solid #00aaff;
+
+    box-shadow:
+
+        0 0 10px #00aaff,
+        0 0 30px #008cff,
+        0 0 70px #006eff,
+        inset 0 0 35px rgba(0,150,255,.5);
+
+    animation:
+
+        brainRotate
+        9s
+        linear
+        infinite,
+
+        brainPulse
+        2s
+        ease-in-out
+        infinite;
+
+}
+
+
+/* Gehirn Linien */
+
+.brainCore::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 25px;
+    right: 25px;
+
+    top: 35px;
+    bottom: 35px;
+
+    border:
+
+        2px
+        solid
+        #00c8ff;
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        inset
+        0 0 30px
+        rgba(0,160,255,.6),
+
+        0 0 20px
+        #00bfff;
+
+}
+
+
+/* innerer Kern */
+
+.brainCore::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 70px;
+    right: 70px;
+
+    top: 70px;
+    bottom: 70px;
+
+    border:
+
+        2px
+        dashed
+        #00e5ff;
+
+    border-radius: 50%;
+
+    animation:
+
+        innerRotate
+        4s
+        linear
+        infinite;
+
+}
+
+
+/* äußere Ringe */
+
+.ring {
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    border:
+
+        1px
+        solid
+        rgba(0,170,255,.6);
+
+    animation:
+
+        ringRotate
+        8s
+        linear
+        infinite;
+
+}
+
+
+.ring:nth-child(2) {
+
+    transform:
+        rotateX(70deg);
+
+    animation-duration:
+        6s;
+
+}
+
+
+.ring:nth-child(3) {
+
+    transform:
+        rotateY(70deg);
+
+    animation-duration:
+        10s;
+
+}
+
+
+/* Lichtpunkte */
+
+.node {
+
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: #00d9ff;
+
+    box-shadow:
+
+        0 0 10px #00c8ff,
+        0 0 25px #008cff;
+
+    animation:
+
+        nodePulse
+        1.5s
+        ease-in-out
+        infinite
+        alternate;
+
+}
+
+
+.node1 {
+
+    left: 20%;
+    top: 35%;
+
+}
+
+
+.node2 {
+
+    right: 20%;
+    top: 40%;
+
+}
+
+
+.node3 {
+
+    left: 32%;
+    bottom: 20%;
+
+}
+
+
+.node4 {
+
+    right: 30%;
+    bottom: 25%;
+
+}
+
+
+/* =====================================================
+   ANIMATIONEN
+===================================================== */
+
+@keyframes brainRotate {
+
+    from {
+
+        transform:
+            translate(-50%, -50%)
+            rotateY(0deg);
+
+    }
+
+    to {
+
+        transform:
+            translate(-50%, -50%)
+            rotateY(360deg);
+
+    }
+
+}
+
+
+@keyframes innerRotate {
+
+    from {
+
+        transform:
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+@keyframes ringRotate {
+
+    from {
+
+        transform:
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+@keyframes brainPulse {
+
+    0% {
+
+        filter:
+            brightness(.7);
+
+    }
+
+    50% {
+
+        filter:
+            brightness(1.8);
+
+    }
+
+    100% {
+
+        filter:
+            brightness(.7);
+
+    }
+
+}
+
+
+@keyframes nodePulse {
+
+    from {
+
+        transform:
+            scale(.6);
+
+        opacity:
+            .4;
+
+    }
+
+    to {
+
+        transform:
+            scale(1.5);
+
+        opacity:
+            1;
+
+    }
+
+}
+
+
+/* =====================================================
+   PASSWORT BILDSCHIRM
+===================================================== */
+
+#lockScreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background:
+        rgba(0,0,0,.95);
+
+}
+
+
+#lockScreen h1 {
+
+    margin: 0;
+
+    font-size: 60px;
+
+    letter-spacing: 15px;
+
+    color: #00bfff;
+
+    text-shadow:
+
+        0 0 10px #008cff,
+        0 0 30px #006eff;
+
+}
+
+
+.subtitle {
+
+    margin-top: 10px;
+
+    color: #668899;
+
+    letter-spacing: 5px;
+
+}
+
+
+#password {
+
+    width: 330px;
+
+    margin-top: 35px;
+
+    padding: 15px;
+
+    border:
+
+        1px
+        solid
+        #008cff;
+
+    border-radius: 8px;
+
+    background:
+
+        rgba(0,20,40,.7);
+
+    color: #00c8ff;
+
+    text-align: center;
+
+    font-size: 18px;
+
+    outline: none;
+
+}
+
+
+#unlock {
+
+    margin-top: 15px;
+
+    padding: 14px 35px;
+
+    border:
+
+        1px
+        solid
+        #008cff;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #00bfff;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+}
+
+
+#unlock:hover {
+
+    background:
+        rgba(0,130,255,.2);
+
+    box-shadow:
+
+        0 0 20px #008cff;
+
+}
+
+
+#error {
+
+    height: 25px;
+
+    margin-top: 15px;
+
+    color: #ff3030;
+
+}
+
+
+/* =====================================================
+   JARVIS OBERFLÄCHE
+===================================================== */
+
+#jarvis {
+
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5;
+
+}
+
+
+/* Header */
+
+.header {
+
+    position: absolute;
+
+    left: 30px;
+    top: 25px;
+
+}
+
+
+.logo {
+
+    font-size: 32px;
+
+    letter-spacing: 9px;
+
+    text-shadow:
+
+        0 0 10px #008cff,
+        0 0 25px #006eff;
+
+}
+
+
+.status {
+
+    margin-top: 8px;
+
+    color: #55ccff;
+
+    font-size: 13px;
+
+}
+
+
+/* Antwort */
+
+#response {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 135px;
+
+    width: 85%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    font-size: 28px;
+
+    text-shadow:
+
+        0 0 10px #008cff,
+        0 0 30px rgba(0,130,255,.6);
+
+}
+
+
+/* Mikrofon */
+
+#micStatus {
+
+    position: absolute;
+
+    left: 50%;
+    bottom: 75px;
+
+    width: 100%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color: #789aaa;
+
+}
+
+
+/* Musik */
+
+#musicStatus {
+
+    position: absolute;
+
+    right: 30px;
+    top: 30px;
+
+    color: #55ccff;
+
+    font-size: 13px;
+
+}
+
+
+/* Informationspanel */
+
+.info {
+
+    position: absolute;
+
+    left: 25px;
+    bottom: 25px;
+
+    width: 270px;
+
+    padding: 15px;
+
+    background:
+
+        rgba(0,20,40,.4);
+
+    border-left:
+
+        2px
+        solid
+        #008cff;
+
+    font-size: 13px;
+
+}
+
+
+.info div {
+
+    margin:
+        7px 0;
+
+}
+
+
+.online {
+
+    color:
+        #00ffcc;
+
+}
+
+
+/* =====================================================
+   START BUTTON FALLS CHROME MUSIK BLOCKIERT
+===================================================== */
+
+#startButton {
+
+    display: none;
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    z-index: 30;
+
+    padding: 18px 40px;
+
+    border:
+
+        1px
+        solid
+        #00bfff;
+
+    background:
+
+        rgba(0,20,40,.8);
+
+    color:
+        #00c8ff;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    box-shadow:
+
+        0 0 25px
+        rgba(0,130,255,.5);
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     KI GEHIRN
+===================================================== -->
+
+<div id="brain">
+
+    <div class="brainCore"></div>
+
+    <div class="ring"></div>
+
+    <div class="ring"></div>
+
+    <div class="ring"></div>
+
+    <div class="node node1"></div>
+
+    <div class="node node2"></div>
+
+    <div class="node node3"></div>
+
+    <div class="node node4"></div>
+
+</div>
+
+
+<!-- =====================================================
+     PASSWORT
+===================================================== -->
+
+<div id="lockScreen">
+
+    <h1>
+        J.A.R.V.I.S.
+    </h1>
+
+    <div class="subtitle">
+        ARTIFICIAL INTELLIGENCE
+    </div>
+
+    <input
+        id="password"
+        type="password"
+        placeholder="PASSWORT"
+        autocomplete="off"
+    >
+
+    <button id="unlock">
+        SYSTEM ENTSICHERN
+    </button>
+
+    <div id="error"></div>
+
+</div>
+
+
+<!-- =====================================================
+     JARVIS
+===================================================== -->
+
+<div id="jarvis">
+
+    <div class="header">
+
+        <div class="logo">
+            J.A.R.V.I.S.
+        </div>
+
+        <div class="status">
+            ● SYSTEM ONLINE
+        </div>
+
+    </div>
+
+
+    <div id="musicStatus">
+        🎵 STARTSEQUENZ
+    </div>
+
+
+    <div id="response">
+        System wartet...
+    </div>
+
+
+    <div id="micStatus">
+        🎙️ Mikrofon wartet...
+    </div>
+
+
+    <div class="info">
+
+        <div>
+            CPU:
+            <span class="online">
+                ONLINE
+            </span>
+        </div>
+
+        <div>
+            NEURAL CORE:
+            <span class="online">
+                ACTIVE
+            </span>
+        </div>
+
+        <div>
+            VOICE:
+            <span class="online">
+                READY
+            </span>
+        </div>
+
+        <div>
+            USER:
+            <span class="online">
+                MEISTER
+            </span>
+        </div>
+
+    </div>
+
+
+    <button id="startButton">
+        ▶ START JARVIS
+    </button>
+
+</div>
+
+
+<!-- =====================================================
+     AUDIO
+===================================================== -->
+
+<audio
+    id="startMusic"
+    preload="auto">
+</audio>
+
+
+<script>
+
+
+/* =====================================================
+   KONFIGURATION
+===================================================== */
+
+
+/* JARVIS PASSWORT */
+
+const PASSWORD =
+    "Till4499899";
+
+
+/* SUPABASE */
+
+const SUPABASE_URL =
+    "https://azakpcsgbbobdzgmxtzy.supabase.co";
+
+
+/* AUDIO DATEI */
+
+const AUDIO_FILE =
+    "welcome-home.mp3";
+
+
+/* =====================================================
+   ELEMENTE
+===================================================== */
+
+const lockScreen =
+    document.getElementById(
+        "lockScreen"
+    );
+
+
+const jarvis =
+    document.getElementById(
+        "jarvis"
+    );
+
+
+const password =
+    document.getElementById(
+        "password"
+    );
+
+
+const unlock =
+    document.getElementById(
+        "unlock"
+    );
+
+
+const error =
+    document.getElementById(
+        "error"
+    );
+
+
+const response =
+    document.getElementById(
+        "response"
+    );
+
+
+const micStatus =
+    document.getElementById(
+        "micStatus"
+    );
+
+
+const music =
+    document.getElementById(
+        "startMusic"
+    );
+
+
+const musicStatus =
+    document.getElementById(
+        "musicStatus"
+    );
+
+
+const startButton =
+    document.getElementById(
+        "startButton"
+    );
+
+
+/* =====================================================
+   AUDIO URL
+===================================================== */
+
+music.src =
+
+    SUPABASE_URL +
+
+    "/storage/v1/object/public/" +
+
+    "jarvis-audio/" +
+
+    AUDIO_FILE;
+
+
+/* =====================================================
+   PASSWORT
+===================================================== */
+
+unlock.onclick =
+    unlockJarvis;
+
+
+password.onkeydown =
+    function(event) {
+
+        if (
+            event.key ===
+            "Enter"
+        ) {
+
+            unlockJarvis();
+
+        }
+
+    };
+
+
+function unlockJarvis() {
+
+
+    if (
+        password.value ===
+        PASSWORD
+    ) {
+
+
+        lockScreen.style.display =
+            "none";
+
+
+        jarvis.style.display =
+            "block";
+
+
+        beginStartup();
+
+
+    } else {
+
+
+        error.textContent =
+            "ZUGRIFF VERWEIGERT";
+
+
+        password.value =
+            "";
+
+
+    }
+
+}
+
+
+/* =====================================================
+   STARTSEQUENZ
+===================================================== */
+
+function beginStartup() {
+
+
+    musicStatus.textContent =
+        "🎵 WELCOME HOME";
+
+
+    /*
+       Musik starten.
+    */
+
+    music.play()
+
+        .then(function() {
+
+
+            /*
+               Musik läuft.
+               JARVIS sagt NICHTS.
+            */
+
+
+            response.textContent =
+                "STARTSEQUENZ";
+
+
+        })
+
+
+        .catch(function() {
+
+
+            /*
+               Chrome hat Autoplay
+               blockiert.
+            */
+
+
+            startButton.style.display =
+                "block";
+
+
+            response.textContent =
+                "STARTSEQUENZ BEREIT";
+
+
+        });
+
+
+}
+
+
+/* =====================================================
+   START BUTTON
+===================================================== */
+
+startButton.onclick =
+    function() {
+
+
+        startButton.style.display =
+            "none";
+
+
+        music.play()
+
+            .then(function() {
+
+                response.textContent =
+                    "STARTSEQUENZ";
+
+            });
+
+
+    };
+
+
+/* =====================================================
+   WICHTIG:
+   ERST NACH MUSIK SPRECHEN
+===================================================== */
+
+music.onended =
+    function() {
+
+
+        musicStatus.textContent =
+            "🧠 NEURAL CORE ACTIVE";
+
+
+        speak(
+
+            "Willkommen, Meister. " +
+            "JARVIS wurde erfolgreich aktiviert."
+
+        );
+
+
+        startSpeechRecognition();
+
+
+    };
+
+
+/* =====================================================
+   SPRACHE
+===================================================== */
+
+function speak(text) {
+
+
+    response.textContent =
+        text;
+
+
+    window.speechSynthesis.cancel();
+
+
+    const speech =
+        new SpeechSynthesisUtterance(
+            text
+        );
+
+
+    speech.lang =
+        "de-DE";
+
+
+    speech.rate =
+        0.88;
+
+
+    speech.pitch =
+        0.72;
+
+
+    speech.volume =
+        1;
+
+
+    window.speechSynthesis.speak(
+        speech
+    );
+
+}
+
+
+/* =====================================================
+   SPEECH RECOGNITION
+===================================================== */
+
+const SpeechRecognition =
+
+    window.SpeechRecognition ||
+
+    window.webkitSpeechRecognition;
+
+
+let recognition =
+    null;
+
+
+if (
+    SpeechRecognition
+) {
+
+
+    recognition =
+        new SpeechRecognition();
+
+
+    recognition.lang =
+        "de-DE";
+
+
+    recognition.continuous =
+        true;
+
+
+    recognition.interimResults =
+        false;
+
+
+    recognition.onstart =
+        function() {
+
+
+            micStatus.textContent =
+                '🎙️ Ich höre zu – sage „Hallo JARVIS“.';
+
+
+        };
+
+
+    recognition.onresult =
+        function(event) {
+
+
+            const text =
+
+                event.results[
+                    event.results.length - 1
+                ][0]
+                .transcript
+                .toLowerCase()
+                .trim();
+
+
+            console.log(
+                "Erkannt:",
+                text
+            );
+
+
+            if (
+
+                text.includes(
+                    "hallo jarvis"
+                )
+
+                ||
+
+                text.includes(
+                    "hallo, jarvis"
+                )
+
+            ) {
+
+
+                activateJarvis();
+
+
+            }
+
+        };
+
+
+    recognition.onerror =
+        function(event) {
+
+
+            console.log(
+                "Mikrofon:",
+                event.error
+            );
+
+
+        };
+
+
+    recognition.onend =
+        function() {
+
+
+            setTimeout(
+                startSpeechRecognition,
+                800
+            );
+
+
+        };
+
+}
+
+
+/* =====================================================
+   SPRACHERKENNUNG START
+===================================================== */
+
+function startSpeechRecognition() {
+
+
+    if (
+        !recognition
+    ) {
+
+
+        micStatus.textContent =
+            "⚠️ Bitte Chrome verwenden.";
+
+
+        return;
+
+
+    }
+
+
+    try {
+
+
+        recognition.start();
+
+
+    } catch (e) {
+
+
+        /*
+           Erkennung läuft bereits.
+        */
+
+
+    }
+
+}
+
+
+/* =====================================================
+   JARVIS AKTIVIEREN
+===================================================== */
+
+function activateJarvis() {
+
+
+    speak(
+        "Ja, Meister?"
+    );
+
+
+    micStatus.textContent =
+        "🤖 JARVIS AKTIV – ich höre zu.";
+
+
+}
+
+
+/* =====================================================
+   AUDIO ENDE
+===================================================== */
+
+music.addEventListener(
+    "error",
+    function() {
+
+
+        musicStatus.textContent =
+            "⚠️ welcome-home.mp3 konnte nicht geladen werden.";
+
+
+    }
+);
+
+
+</script>
+
+</body>
+</html>
